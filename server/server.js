@@ -8,7 +8,7 @@ const app = express();
 
 //creating apis
 //get- to retrive restaurats
-app.get("api/v1/restaurants", (req, res) => {
+app.get("/api/v1/restaurants", (req, res) => {
     res.status(200).json(
         {
             status: "Success",
@@ -20,7 +20,15 @@ app.get("api/v1/restaurants", (req, res) => {
     );
 }); //callback func- req-res gonna store req variable and res will store the response we send back 
 
+//get one restauarant
+app.get("/api/v1/restaurants/:id", (req, res) => {
+    console.log(req);
+});
 
+//create one restauarant
+app.post("/api/v1/restaurants", (req, res) => {
+    console.log(req);
+});
 
 
 
