@@ -1,13 +1,30 @@
 //entrypoint to our backend
-
-
 require("dotenv").config(); //import dotenv to use environmental variables
-//import express app
-const express = require("express");
+const express = require("express");//import express app
 
 
 //create instance of our express app
 const app = express();
+
+//creating apis
+//get- to retrive restaurats
+app.get("api/v1/restaurants", (req, res) => {
+    res.status(200).json(
+        {
+            status: "Success",
+            data: {
+                restaurant: ["Macds", "Wendy's", "KFC"],
+            },
+
+        }
+    );
+}); //callback func- req-res gonna store req variable and res will store the response we send back 
+
+
+
+
+
+
 const port = process.env.PORT || 3001; //imort port from the env
 app.listen(port, () => {
     console.log(`SERVER IS UP AND LISTENING ON PORT ${(port)}!`);
