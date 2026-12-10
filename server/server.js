@@ -2,7 +2,8 @@
 //top down orer matter, the order in which we define our middleware also matters
 require("dotenv").config(); //import dotenv to use environmental variables
 const express = require("express");//import express app
-const morgan = require("morgan"); //importing morgan- 3rd party middleware
+const db = require("./db"); //importing database
+//const morgan = require("morgan"); //importing morgan- 3rd party middleware
 //create instance of our express app
 const app = express();
 
@@ -20,8 +21,9 @@ app.use(express.json());
 
 //creating apis
 //get- to retrive restaurats
-app.get("/api/v1/restaurants", (req, res) => {
-    console.log("route handler for get restos ran!");
+app.get("/api/v1/restaurants", async(req, res) => {
+    const results= await db.query("select * from restaurants");
+    console.log(results);
     res.status(200).json(
         {
             status: "Success",
