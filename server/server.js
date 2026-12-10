@@ -1,10 +1,13 @@
 //entrypoint to our backend
 require("dotenv").config(); //import dotenv to use environmental variables
 const express = require("express");//import express app
-
-
 //create instance of our express app
 const app = express();
+
+app.use((req, res)=>{
+    console.log("This is our middleware!")
+});
+
 
 //creating apis
 //get- to retrive restaurats
