@@ -7,11 +7,16 @@ const morgan = require("morgan"); //importing morgan- 3rd party middleware
 const app = express();
 
 //middleware
-app.use((req, res, next)=>{
-    console.log("This is our middleware!");
-    next();
-});
+// app.use((req, res, next)=>{
+//     console.log("This is our middleware!");
+//     next();
+// });
 
+//morgan middleware
+// app.use(morgan("dev"));
+
+//express json middleware for creating
+app.use(express.json());
 
 //creating apis
 //get- to retrive restaurats
@@ -31,11 +36,51 @@ app.get("/api/v1/restaurants", (req, res) => {
 //get one restauarant
 app.get("/api/v1/restaurants/:id", (req, res) => {
     console.log(req);
+    res.status(200).json(
+        {
+            status: "Success",
+            data: {
+                restaurant: "Macds",
+            },
+
+        }
+    );
 });
 
 //create one restauarant
 app.post("/api/v1/restaurants", (req, res) => {
-    console.log(req);
+    console.log(req.body);
+    res.status(201).json(
+        {
+            status: "Success",
+            data: {
+                restaurant: "Macds",
+            },
+        }
+    );
+});
+
+//update restaurants
+app.put("/api/v1/restaurants/:id", (req, res) => {
+    console.log("This is update brotato");
+    console.log(req.params.id);
+    console.log(req.body);
+    res.status(200).json(
+        {
+            status: "Success",
+            data: {
+                restaurant: "Macds",
+            },
+        }
+    );
+});
+
+//delete restaurants
+app.delete("/api/v1/restaurants/:id", (req, res) => {
+    console.log("This is delete brotato");
+    res.status(204).json({
+        status: "success",
+    });
 });
 
 
