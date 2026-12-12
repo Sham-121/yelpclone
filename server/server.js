@@ -78,18 +78,23 @@ app.post("/api/v1/restaurants", async (req, res) => {
 });
 
 //update restaurants
-app.put("/api/v1/restaurants/:id", (req, res) => {
-    console.log("This is update brotato");
-    console.log(req.params.id);
-    console.log(req.body);
-    res.status(200).json(
-        {
-            status: "Success",
-            data: {
-                restaurant: "Macds",
-            },
-        }
-    );
+app.put("/api/v1/restaurants/:id", async (req, res) => {
+    try {
+        const results = await db.query(
+            "UPDATE restaurants SET name = $1, location = $2, price_range = $3 where id = $4 returning *",
+            [req.body.name, req.body.location, req.body.price_range, req.params.id]);
+        res.status(200).json(
+            {
+                status: "Success",
+                data: {
+                    restaurant: results.rows[0],
+                },
+            }
+        );
+    } catch (err) {
+        console.log(err);
+    };
+
 });
 
 //delete restaurants
