@@ -42,7 +42,7 @@ app.get("/api/v1/restaurants", async (req, res) => {
 //get one restauarant
 app.get("/api/v1/restaurants/:id", async (req, res) => {
     try {
-        const results = await db.query(`select * from restaurants where id = ${req.params.id}`);
+        const results = await db.query(`select * from restaurants where id = $1`, [req.params.id]);
         res.status(200).json(
             {
                 status: "Success",
