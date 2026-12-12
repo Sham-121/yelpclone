@@ -21,18 +21,22 @@ app.use(express.json());
 
 //creating apis
 //get- to retrive restaurats
-app.get("/api/v1/restaurants", async(req, res) => {
-    const results= await db.query("select * from restaurants");
-    console.log(results);
-    res.status(200).json(
-        {
-            status: "Success",
-            data: {
-                restaurant: ["Macds", "Wendy's", "KFC"],
-            },
-
-        }
-    );
+app.get("/api/v1/restaurants", async (req, res) => {
+    try {
+        const results = await db.query("select * from restaurants");
+        console.log(results);
+        res.status(200).json(
+            {
+                status: "Success",
+                results: results.rows.length,
+                data: {
+                    restaurant: results.rows,
+                },
+            }
+        );
+    } catch (err) {
+        console.log(err);
+    }
 }); //callback func- req-res gonna store req variable and res will store the response we send back 
 
 //get one restauarant
