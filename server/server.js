@@ -24,7 +24,6 @@ app.use(express.json());
 app.get("/api/v1/restaurants", async (req, res) => {
     try {
         const results = await db.query("select * from restaurants");
-        console.log(results);
         res.status(200).json(
             {
                 status: "Success",
@@ -32,8 +31,7 @@ app.get("/api/v1/restaurants", async (req, res) => {
                 data: {
                     restaurant: results.rows,
                 },
-            }
-        );
+            });
     } catch (err) {
         console.log(err);
     }
@@ -49,8 +47,7 @@ app.get("/api/v1/restaurants/:id", async (req, res) => {
                 data: {
                     restaurant: results.rows[0],
                 },
-            }
-        );
+            });
     } catch (err) {
         console.log(err);
     };
@@ -70,8 +67,7 @@ app.post("/api/v1/restaurants", async (req, res) => {
                 data: {
                     restaurant: results.rows[0],
                 },
-            }
-        );
+            });
     } catch (err) {
         console.log(err);
     };
@@ -94,7 +90,6 @@ app.put("/api/v1/restaurants/:id", async (req, res) => {
     } catch (err) {
         console.log(err);
     };
-
 });
 
 //delete restaurants
@@ -104,17 +99,13 @@ app.delete("/api/v1/restaurants/:id", async(req, res) => {
             "DELETE FROM restaurants WHERE id=$1",
             [req.params.id]
         );
-
         res.status(204).json({
             status: "success",
         });
     } catch (err) {
         console.log(err);
     };
-
 });
-
-
 
 //tells our server which port to run on 
 const port = process.env.PORT || 3001; //imort port from the env
