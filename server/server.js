@@ -40,17 +40,20 @@ app.get("/api/v1/restaurants", async (req, res) => {
 }); //callback func- req-res gonna store req variable and res will store the response we send back 
 
 //get one restauarant
-app.get("/api/v1/restaurants/:id", (req, res) => {
-    console.log(req);
-    res.status(200).json(
-        {
-            status: "Success",
-            data: {
-                restaurant: "Macds",
-            },
-
-        }
-    );
+app.get("/api/v1/restaurants/:id", async (req, res) => {
+    try {
+        const results = await db.query(`select * from restaurants where id = ${req.params.id}`);
+        res.status(200).json(
+            {
+                status: "Success",
+                data: {
+                    restaurant: results.rows[0],
+                },
+            }
+        );
+    } catch (err) {
+        console.log(err);
+    };
 });
 
 //create one restauarant
