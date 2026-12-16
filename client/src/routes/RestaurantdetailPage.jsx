@@ -2,7 +2,7 @@ import React from 'react'
 
 const RestaurantdetailPage = () => {
   return (
-    <div>RestaurantdetailPage</div>
+    <div>Detail Page</div>
   )
 }
 

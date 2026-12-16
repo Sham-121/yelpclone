@@ -2,7 +2,7 @@ import React from 'react'
 
 const UpdatePage = () => {
   return (
-    <div>UpdatePage</div>
+    <div>Update Page</div>
   )
 }
 
