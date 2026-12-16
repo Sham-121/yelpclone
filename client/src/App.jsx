@@ -6,7 +6,7 @@ import RestaurantdetailPage from './routes/RestaurantdetailPage';
 
 const App = () => {
   return (
-    <div>
+    <div className='container'>
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
