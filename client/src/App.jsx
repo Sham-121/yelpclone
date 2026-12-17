@@ -3,9 +3,12 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './routes/Home';
 import UpdatePage from './routes/UpdatePage';
 import RestaurantdetailPage from './routes/RestaurantdetailPage';
+import { RestaurantsContextProvider } from './context/RestaurantsContext';
+
 
 const App = () => {
   return (
+    <RestaurantsContextProvider>
     <div className='container'>
       <Router>
         <Routes>
@@ -15,6 +18,7 @@ const App = () => {
         </Routes>
       </Router>
     </div>
+   </RestaurantsContextProvider>
   )
 }
 
