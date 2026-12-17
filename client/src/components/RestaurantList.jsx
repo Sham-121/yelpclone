@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { useEffect } from 'react';
 import RestaurantFinder from '../apis/RestaurantFinder';
+import { RestaurantsContext } from '../context/RestaurantsContext';
 
 const RestaurantList = () => {
-    useEffect(()=>{
+    const { restaurants, setRestaurants } = useContext(RestaurantsContext)
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await RestaurantFinder.get("/");
+                setRestaurants(response.data.data.restaurants)
+            } catch (err) {
+                console.error(err);
+            }
+        };
 
-    },[])
+        fetchData();
+    }, []);
 
     return (
         <div className='list-group'>

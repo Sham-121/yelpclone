@@ -6,6 +6,7 @@ const db = require("./db"); //importing database
 //const morgan = require("morgan"); //importing morgan- 3rd party middleware
 //create instance of our express app
 const app = express();
+const cors = require("cors");
 
 //middleware
 // app.use((req, res, next)=>{
@@ -16,6 +17,8 @@ const app = express();
 //morgan middleware
 // app.use(morgan("dev"));
 
+//cors middleware
+app.use(cors());
 //express json middleware for creating
 app.use(express.json());
 
