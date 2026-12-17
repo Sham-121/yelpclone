@@ -1,6 +1,12 @@
-import React from 'react'
+import React from 'react';
+import { useEffect } from 'react';
+import RestaurantFinder from '../apis/RestaurantFinder';
 
 const RestaurantList = () => {
+    useEffect(()=>{
+
+    },[])
+
     return (
         <div className='list-group'>
             <table className="table table-hover table-dark">
@@ -32,7 +38,7 @@ const RestaurantList = () => {
                         <td><button className="btn btn-warning">Delete</button></td>
                     </tr>
                     <tr>
-                       <th scope="row">Tacos</th>
+                        <th scope="row">Tacos</th>
                         <td>Canada</td>
                         <td>$</td>
                         <td>Rating</td>
