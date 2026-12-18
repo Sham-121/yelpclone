@@ -36,18 +36,24 @@ const RestaurantList = (props) => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+
+                    {restaurants && restaurants.map(restaurant => {
+                        return (
+                            <tr key={restaurant.id}>
+                                <td>{restaurant.name}</td>
+                                <td>{restaurant.location}</td>
+                                <td>{"$".repeat(restaurant.price_range)}</td>
+                                <td>Rating</td>
+                                <td><button className="btn btn-warning">Update</button></td>
+                                <td><button className="btn btn-warning">Delete</button></td>
+                            </tr>
+                        );
+
+                    })}
+                    {/* <tr>
                         <th scope="row">McDonalds</th>
                         <td>New York</td>
                         <td>$$</td>
-                        <td>Rating</td>
-                        <td><button className="btn btn-warning">Update</button></td>
-                        <td><button className="btn btn-warning">Delete</button></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Wendy's</th>
-                        <td>California</td>
-                        <td>$$$</td>
                         <td>Rating</td>
                         <td><button className="btn btn-warning">Update</button></td>
                         <td><button className="btn btn-warning">Delete</button></td>
@@ -59,7 +65,7 @@ const RestaurantList = (props) => {
                         <td>Rating</td>
                         <td><button className="btn btn-warning">Update</button></td>
                         <td><button className="btn btn-warning">Delete</button></td>
-                    </tr>
+                    </tr> */}
                 </tbody>
             </table>
         </div>
