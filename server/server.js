@@ -32,7 +32,7 @@ app.get("/api/v1/restaurants", async (req, res) => {
                 status: "Success",
                 results: results.rows.length,
                 data: {
-                    restaurant: results.rows,
+                    restaurants: results.rows,
                 },
             });
     } catch (err) {

@@ -3,13 +3,17 @@ import { useEffect } from 'react';
 import RestaurantFinder from '../apis/RestaurantFinder';
 import { RestaurantsContext } from '../context/RestaurantsContext';
 
-const RestaurantList = () => {
+const RestaurantList = (props) => {
     const { restaurants, setRestaurants } = useContext(RestaurantsContext)
     useEffect(() => {
         const fetchData = async () => {
             try {
+                //debugging
+                //  const response = await fetch("http://localhost:3005/api/v1/restaurants");
+                //  const result = await response.json();
+                //  console.log("API Response:", result);
                 const response = await RestaurantFinder.get("/");
-                setRestaurants(response.data.data.restaurants)
+                setRestaurants(response.data.data.restaurants);
             } catch (err) {
                 console.error(err);
             }
